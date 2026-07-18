@@ -6,12 +6,14 @@ const cors = require("cors");
 dotenv.config();
 
 const { router: AdminLoginHandeler } = require("./RouteHandler/AdminLoginHandeler");
-const BookingHandler = require("./RouteHandler/BookingHandler");
+const BookingHandler = require("./RouteHandler/Bookinghandler");
 const ContactHandler = require("./RouteHandler/ContactHandler");
 const JobHandler = require("./RouteHandler/Jobhandler");
 const ApplicationHandler = require("./RouteHandler/Applicationhandler");
+const AnalyticsHandler = require("./RouteHandler/Analyticshandler");
 
 const app = express();
+app.set("trust proxy", true);
 
 mongoose
   .connect(
@@ -22,11 +24,20 @@ mongoose
   .catch((err) => console.log("MongoDB error:", err));
 
 app.use(express.json({ limit: "1mb" }));
+app.use("/uploads", require("express").static(require("path").join(__dirname, "uploads")));
+const allowedOrigins = [
+  "https://genzitzone.com",
+  "https://www.genzitzone.com",
+  "http://localhost:5173",
+  process.env.CLIENT_URL,
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "*",
+    origin: allowedOrigins,
     methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
   }),
 );
 
@@ -35,6 +46,7 @@ app.use("/bookings", BookingHandler);
 app.use("/contact", ContactHandler);
 app.use("/jobs", JobHandler);
 app.use("/applications", ApplicationHandler);
+app.use("/analytics", AnalyticsHandler);
 
 app.get("/test", (req, res) =>
   res.json({ status: "OK", time: new Date().toISOString() }),

@@ -27,6 +27,17 @@ router.post('/', protect, async (req, res) => {
   }
 });
 
+// GET /jobs/:id  (public — for job detail page)
+router.get('/:id', async (req, res) => {
+  try {
+    const job = await Job.findById(req.params.id);
+    if (!job) return res.status(404).json({ message: 'Job not found' });
+    res.json(job);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 // PATCH /jobs/:id/status  (admin only)
 router.patch('/:id/status', protect, async (req, res) => {
   try {

@@ -11,7 +11,7 @@ const transporter = nodemailer.createTransport({
 async function sendMail({ to, subject, html, text }) {
   if (!to) throw new Error("Missing recipient email");
   return transporter.sendMail({
-    from: `"Gen Z IT Zone" <${process.env.EMAIL_USER}>`,
+    from: `"Gen Z IT Zone" <${process.env.EMAIL_USER || "genzitzone@gmail.com"}>`,
     to,
     subject,
     text: text || "",
