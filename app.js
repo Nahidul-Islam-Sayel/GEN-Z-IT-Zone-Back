@@ -29,6 +29,7 @@ const allowedOrigins = [
   "https://genzitzone.com",
   "https://www.genzitzone.com",
   "http://localhost:5173",
+  "https://jolly-blini-8a3f70.netlify.app",
   process.env.CLIENT_URL,
 ].filter(Boolean);
 
