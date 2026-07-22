@@ -8,7 +8,7 @@ const router = express.Router();
 const getLogoUrl = () => {
   // For production, use absolute URL like https://yourdomain.com/logo/logo.png
   // For development, you can use a placeholder or relative URL with full domain
-  const baseUrl = process.env.APP_BASE_URL || "https://api.genzitzone.com";
+  const baseUrl = process.env.APP_BASE_URL || "http://localhost:5000";
   return `https://i.ibb.co.com/BHNKxXLK/02-1.jpg`;
 };
 
